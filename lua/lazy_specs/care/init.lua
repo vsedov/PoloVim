@@ -1,4 +1,5 @@
 return {
+    { "care.nvim", enabled = false },
     -- {
     --
     --     "care.nvim",

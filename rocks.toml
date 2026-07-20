@@ -55,7 +55,6 @@ nvim-various-textobjs = "scm"
 "dressing.nvim" = "scm"
 "none-ls-extras.nvim" = "scm"
 "logging.nvim" = "1.1.0"
-nvim-ufo = "1.4.0"
 "yazi.nvim" = "10.0.1"
 "telescope.nvim" = "scm"
 "sqlite.lua" = "scm"
@@ -67,11 +66,9 @@ tree-sitter-toml = "scm"
 tree-sitter-lua = "scm"
 "rocks-git.nvim" = "2.5.3"
 "rocks-treesitter.nvim" = "scm"
-tree-sitter-latex = "scm"
 neorg-se = "1.1.10"
 "trouble.nvim" = "3.7.1"
 nvim-jqx= "0.1.4"
-"avante.nvim"= "0.0.23"
 tree-sitter-fish = "0.0.30"
 "edgy.nvim" = "1.10.2"
 
@@ -119,10 +116,6 @@ rev = "0.1.2"
 [plugins."bufex.nvim"]
 git = "tomiis4/bufex.nvim"
 rev = "b7a3f8d610f383f3b28ffb6e7ebdb6bd1deb56e3"
-
-[plugins.nvim-conda]
-git = "kmontocam/nvim-conda"
-rev = "v0.2.1"
 
 [plugins."requirements.txt.vim"]
 git = "raimon49/requirements.txt.vim"
@@ -312,9 +305,6 @@ opt = true
 git = "nvim-telescope/telescope-file-browser.nvim"
 rev = "626998e5c1b71c130d8bc6cf7abb6709b98287bb"
 
-[plugins.telescope-sg]
-git = "marskey/telescope-sg"
-rev = "caceaa670f26a581fb20ce99576ed8155c3ae96d"
 
 [plugins."telescope-live-grep-args.nvim"]
 git = "nvim-telescope/telescope-live-grep-args.nvim"
@@ -596,7 +586,7 @@ rev = "v2.0.0"
 opt = true
 
 [plugins."hydra.nvim"]
-git = "cathyprime/hydra.nvim"
+git = "ram02z/hydra.nvi"
 rev = "0809bdf09583631232dbca34fe92116053bb2d1f"
 opt = true
 
@@ -639,17 +629,15 @@ items = [
   "luasnip-latex-snippets.nvim",
   "nvim-autopairs",
   "neotab.nvim",
-  "mason-lspconfig.nvim",
-  "mason.nvim",
 
 ]
 # #
 [bundles.lsp]
 items = [
+  "mason.nvim",
+  "mason-lspconfig.nvim",
   "nvim-lspconfig",
-  "lsp-command",
-  "avante.nvim"
-
+  "lsp-command"
 ]
 #
 [bundles.ui]
@@ -672,7 +660,7 @@ items = [
 ]
 #
 [config]
-auto_setup = true
+auto_setup = false
 colorscheme = "kanagawa-paper"
 
 [rocks_lazy]

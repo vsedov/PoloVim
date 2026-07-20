@@ -6,7 +6,7 @@ return {
             local component = require("overseer.component")
             local constants = require("overseer.constants")
             local form = require("overseer.form")
-            local task_bundle = require("overseer.task_bundle")
+            local has_task_bundle, task_bundle = pcall(require, "overseer.task_bundle")
             local task_editor = require("overseer.task_editor")
             local task_list = require("overseer.task_list")
             local STATUS = constants.STATUS
@@ -75,12 +75,12 @@ return {
                             task:stop()
                         end,
                     },
-                    save = {
+                    save = has_task_bundle and {
                         desc = "save the task to a bundle file",
                         run = function(task)
                             task_bundle.save_task_bundle(nil, { task })
                         end,
-                    },
+                    } or nil,
                     restart = {
                         condition = function(task)
                             return task.status ~= STATUS.PENDING

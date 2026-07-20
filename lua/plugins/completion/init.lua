@@ -33,7 +33,6 @@ require("blink.cmp").setup({
     },
     signature = { enabled = true },
 })
-require("blink.cmp.fuzzy").set_implementation("rust")
 
 conf.luasnip()
 require("luasnip-latex-snippets").setup()

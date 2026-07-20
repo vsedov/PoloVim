@@ -16,50 +16,6 @@ local icons = lambda.style.icons
 -- "dressing.nvim" = "2.2.2"
 return {
     {
-
-        "nvim-ufo",
-        event = "BufWinEnter",
-        cmd = {
-            "UfoAttach",
-            "UfoDetach",
-            "UfoEnable",
-            "UfoDisable",
-            "UfoInspect",
-            "UfoEnableFold",
-            "UfoDisableFold",
-        },
-        keys = {
-            {
-                "zR",
-                function()
-                    require("ufo").openAllFolds()
-                end,
-                desc = "ufo: open all folds",
-            },
-            {
-                "zM",
-                function()
-                    require("ufo").closeAllFolds()
-                end,
-            },
-            {
-                "zr",
-                function()
-                    require("ufo").openFoldsExceptKinds()
-                end,
-                desc = "ufo: open folds except kinds",
-            },
-            {
-                "zm",
-                function()
-                    require("ufo").closeFoldsWith()
-                end,
-                desc = "ufo: close folds with",
-            },
-        },
-        after = conf.ufo,
-    },
-    {
         "foldcus.nvim",
         cmd = { "Foldcus", "Unfoldcus" },
         keys = { "z;", "z\\" },

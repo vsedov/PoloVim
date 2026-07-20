@@ -1,17 +1,15 @@
-package = "nvim"
+package = "polovim"
 version = "0.1.0"
-lua = ">=5.1"
+lua = "5.1"
 
 [description]
-summary = ""
+summary = "Personal Neovim configuration managed as a Lux Lua project."
 maintainer = "viv"
-license = "*** enter a license ***"
-labels = [ "" ]
+license = "MIT"
+labels = [ "neovim", "lua", "config" ]
 
 [dependencies]
-neorg = "9.3.0-1"
-# Add your dependencies here
-# `busted = ">=2.0"`
+lux-lua = ">=0.34"
 
 [build]
 type = "builtin"

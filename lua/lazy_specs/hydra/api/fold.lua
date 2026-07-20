@@ -45,30 +45,6 @@ local config = {
             end,
             { silent = true, nowait = true, exit = true, desc = "Unfold Multiline Longer than 4" },
         },
-        R = {
-            function()
-                require("ufo").openAllFolds()
-            end,
-            { silent = true, nowait = true, exit = true, desc = "Open all folds" },
-        },
-        M = {
-            function()
-                require("ufo").closeAllFolds()
-            end,
-            { silent = true, nowait = true, exit = true, desc = "Close all folds" },
-        },
-        r = {
-            function()
-                require("ufo").openFoldsExceptKinds()
-            end,
-            { silent = true, nowait = true, exit = true, desc = "Open folds except kinds" },
-        },
-        m = {
-            function()
-                require("ufo").closeFoldsWithKinds()
-            end,
-            { silent = true, nowait = true, exit = true, desc = "Close folds with kinds" },
-        },
         L = {
             function()
                 require("fold-cycle").open_all()

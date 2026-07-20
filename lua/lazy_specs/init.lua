@@ -91,7 +91,7 @@ return {
     -- "smart-open.nvim",
     -- "easypick.nvim",
     {
-        "easypic.nvim",
+        "easypick.nvim",
         cmd = "Easypick",
 
         after = function()

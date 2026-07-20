@@ -1,0 +1,15 @@
+package = "polovim"
+version = "0.1.0"
+lua = "5.1"
+
+[description]
+summary = "Personal Neovim configuration managed as a Lux Lua project."
+maintainer = "viv"
+license = "MIT"
+labels = [ "neovim", "lua", "config" ]
+
+[dependencies]
+lux-lua = ">=0.34"
+
+[build]
+type = "builtin"

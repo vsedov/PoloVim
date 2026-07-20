@@ -2,35 +2,6 @@ local config = lambda.config.lsp.null_ls
 
 require("lspconfig.ui.windows").default_options.border = lambda.style.border.type_0
 local keys = {
-    {
-        "<leader>ip",
-        function()
-            return vim.bo.filetype == "AvanteInput" and require("avante.clipboard").paste_image()
-                or require("img-clip").paste_image()
-        end,
-        desc = "clip: paste image",
-    },
-    {
-        "<leader>as",
-        function()
-            local function AvanteSwitchProvider()
-                local providers = { "Claude", "OpenAI", "Azure", "Gemini", "Cohere", "Copilot", "Perplexity" }
-                vim.ui.select(providers, {
-                    prompt = "Select Avante Provider:",
-                    format_item = function(item)
-                        return item
-                    end,
-                }, function(choice)
-                    if choice then
-                        vim.cmd("AvanteSwitchProvider " .. choice)
-                        vim.notify("Avante provider switched to " .. choice, vim.log.levels.INFO)
-                    end
-                end)
-            end
-            AvanteSwitchProvider()
-        end,
-        desc = "Switch Avante Provider",
-    },
 }
 for _, key in ipairs(keys) do
     vim.keymap.set("n", key[1], key[2], { desc = key[3], noremap = true })
@@ -87,11 +58,9 @@ local opts = {
     },
 }
 local opt2 = {
-    file_types = { "markdown", "Avante" },
+    file_types = { "markdown" },
 }
 require("render-markdown").setup(opt2)
-require("avante_lib").load()
-require("avante").setup(opt)
 require("mason").setup({
     ui = {
         border = lambda.style.border.type_0,

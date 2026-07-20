@@ -87,11 +87,6 @@ python({
     event = "BufReadPre requirements*.txt",
 })
 python({
-    "kmontocam/nvim-conda",
-    cmd = { "CondaActivate", "CondaDeactivate" },
-})
-
-python({
     "benlubas/molten-nvim",
     dependencies = {
         "3rd/image.nvim",

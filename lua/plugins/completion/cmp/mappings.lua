@@ -4,7 +4,6 @@ local utils = require("plugins.completion.cmp.utils")
 local ai = lambda.config.ai
 local condium_cond = (ai.codeium.use_codeium and ai.codeium.use_codeium_cmp)
 local tabnine_cond = (ai.tabnine.use_tabnine and ai.tabnine.use_tabnine_cmp)
-local M = require("avante")
 
 -- Utils.safe_keymap_set("i", Config.mappings.suggestion.dismiss, function()
 --     local _, _, sg = M.get()

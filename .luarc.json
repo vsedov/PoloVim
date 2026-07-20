@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "diagnostics.disable": [
+    "lowercase-global",
+    "unused-local"
+  ],
+  "diagnostics.globals": [
+    "vim",
+    "P",
+    "RELOAD",
+    "dump",
+    "lambda",
+    "rocks",
+    "describe",
+    "it",
+    "before_each",
+    "after_each",
+    "packer_plugins",
+    "pending"
+  ],
+  "format.enable": false,
+  "runtime.path": [
+    "lua/?.lua",
+    "lua/?/init.lua",
+    "?.lua",
+    "?/init.lua"
+  ],
+  "runtime.version": "LuaJIT",
+  "telemetry.enable": false,
+  "workspace.checkThirdParty": false,
+  "workspace.library": [
+    "lua",
+    "${3rd}/luv/library",
+    "${3rd}/busted/library"
+  ],
+  "workspace": {
+    "library": [
+      ".lux/5.1/340783bf47afd2e7736dbe9d5cae97a1e7f1dc657ce3fca0b5a29f211df8ab76-lux-lua@0.38.1-2/src"
+    ]
+  }
+}

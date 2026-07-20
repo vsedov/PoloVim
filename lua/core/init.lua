@@ -95,6 +95,7 @@ local load_core = function()
     vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/lazy/kitty-scrollback.nvim") -- lazy.nvim
 
     vim.loader.enable()
+    require("core.lux").setup()
 
     require("core.globals")
     createdir()
@@ -153,7 +154,7 @@ local load_core = function()
                     "git",
                     "clone",
                     "--filter=blob:none",
-                    "https://github.com/nvim-neorocks/rocks.nvim",
+                    "https://github.com/lumen-oss/rocks.nvim",
                     rocks_location,
                 })
             end
@@ -206,7 +207,7 @@ local load_core = function()
                     "git",
                     "clone",
                     "--filter=blob:none",
-                    "https://github.com/nvim-neorocks/rocks.nvim",
+                    "https://github.com/lumen-oss/rocks.nvim",
                     rocks_location,
                 })
             end
