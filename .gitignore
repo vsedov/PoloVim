@@ -9,3 +9,4 @@ test.*
 
 # archived old config (standalone copy with its own git)
 PoloVim/
+.slim/deepwork/
