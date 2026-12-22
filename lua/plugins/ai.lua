@@ -1,29 +1,36 @@
 -- AI: opencode.nvim replaces the previous avante/copilot setup.
 return {
     {
-        "nickjvandyke/opencode.nvim",
-        dependencies = { "folke/snacks.nvim" },
+        src = "nickjvandyke/opencode.nvim",
         keys = {
             {
                 "<C-a>",
-                function() require("opencode").ask("@this: ") end,
+                function()
+                    require("opencode").ask("@this: ")
+                end,
                 mode = { "n", "x" },
                 desc = "Ask OpenCode",
             },
             {
                 "<C-x>",
-                function() require("opencode").select() end,
+                function()
+                    require("opencode").select()
+                end,
                 mode = { "n", "x" },
                 desc = "Select OpenCode action",
             },
             {
                 "<leader>oa",
-                function() require("opencode").ask("@this: ") end,
+                function()
+                    require("opencode").ask("@this: ")
+                end,
                 desc = "Ask OpenCode",
             },
             {
                 "<leader>oo",
-                function() require("opencode").select() end,
+                function()
+                    require("opencode").select()
+                end,
                 desc = "Select OpenCode action",
             },
             {
@@ -31,8 +38,12 @@ return {
                 function()
                     require("opencode.server.discovery")
                         .get()
-                        :next(function() vim.notify("opencode: server ready") end)
-                        :catch(function(err) vim.notify("opencode: " .. tostring(err), vim.log.levels.ERROR) end)
+                        :next(function()
+                            vim.notify("opencode: server ready")
+                        end)
+                        :catch(function(err)
+                            vim.notify("opencode: " .. tostring(err), vim.log.levels.ERROR)
+                        end)
                 end,
                 desc = "Start OpenCode server",
             },

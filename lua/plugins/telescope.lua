@@ -1,15 +1,12 @@
 -- Telescope: fuzzy finding and live grep.
 return {
     {
-        "nvim-telescope/telescope.nvim",
-        version = "0.2.1",
+        src = "nvim-telescope/telescope.nvim",
+        version = vim.version.range("0.2.1"),
         dependencies = {
             "nvim-lua/plenary.nvim",
             "nvim-tree/nvim-web-devicons",
-            {
-                "nvim-telescope/telescope-fzf-native.nvim",
-                build = "make",
-            },
+            "nvim-telescope/telescope-fzf-native.nvim",
             "nvim-telescope/telescope-live-grep-args.nvim",
             "nvim-telescope/telescope-ui-select.nvim",
         },
@@ -31,4 +28,14 @@ return {
             require("config.plugins.telescope").setup(opts)
         end,
     },
+
+    -- Dependencies: separate top-level specs so vim.pack installs them.
+    { src = "nvim-lua/plenary.nvim" },
+    { src = "nvim-tree/nvim-web-devicons" },
+    {
+        src = "nvim-telescope/telescope-fzf-native.nvim",
+        build = "make",
+    },
+    { src = "nvim-telescope/telescope-live-grep-args.nvim" },
+    { src = "nvim-telescope/telescope-ui-select.nvim" },
 }

@@ -2,7 +2,7 @@
 -- Templates under lua/overseer/template/user are auto-discovered from the default template dir.
 return {
     {
-        "stevearc/overseer.nvim",
+        src = "stevearc/overseer.nvim",
         cmd = {
             "OverseerRun",
             "OverseerToggle",

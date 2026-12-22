@@ -7,8 +7,9 @@ pcall(function()
     require("vim._core.ui2").enable()
 end)
 
--- Multi-line diagnostics on the cursor line instead of cramped virtual_text.
+-- tiny-inline-diagnostic (plugins/picks.lua) owns inline display; keep nvim's
+-- virtual text/lines off so diagnostics are not drawn twice.
 vim.diagnostic.config({
     virtual_text = false,
-    virtual_lines = { current_line = true },
+    virtual_lines = false,
 })

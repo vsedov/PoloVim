@@ -1,10 +1,14 @@
 -- Treesitter, folding and syntax-aware editing helpers.
 return {
     {
-        "nvim-treesitter/nvim-treesitter",
-        branch = "main",
-        lazy = false,
-        build = ":TSUpdate",
+        src = "nvim-treesitter/nvim-treesitter",
+        version = "main",
+        -- Builds run before the plugin is on 'runtimepath', so :TSUpdate would
+        -- not exist yet; packadd it first (updates installed parsers only).
+        build = function()
+            vim.cmd.packadd("nvim-treesitter")
+            vim.cmd("TSUpdate")
+        end,
         config = function(_, opts)
             require("config.plugins.treesitter").setup(opts)
         end,
@@ -12,7 +16,7 @@ return {
 
     -- Folds are owned by nvim-ufo; options are set here so options.lua stays untouched.
     {
-        "kevinhwang91/nvim-ufo",
+        src = "kevinhwang91/nvim-ufo",
         dependencies = { "kevinhwang91/promise-async" },
         event = { "BufReadPost", "BufNewFile" },
         keys = {
@@ -43,8 +47,10 @@ return {
         end,
     },
 
+    { src = "kevinhwang91/promise-async" },
+
     {
-        "HiPhish/rainbow-delimiters.nvim",
+        src = "HiPhish/rainbow-delimiters.nvim",
         event = "VeryLazy",
         config = function(_, opts)
             require("config.plugins.rainbow-delimiters").setup(opts)
@@ -52,9 +58,10 @@ return {
     },
 
     {
-        "Wansmer/treesj",
+        src = "Wansmer/treesj",
         dependencies = { "nvim-treesitter/nvim-treesitter" },
         keys = {
+            -- normal-mode gs; nvim-surround owns visual-mode gs.
             {
                 "gs",
                 function()
@@ -70,12 +77,15 @@ return {
     },
 
     {
-        "lukas-reineke/indent-blankline.nvim",
-        version = "3.*",
+        src = "lukas-reineke/indent-blankline.nvim",
+        version = vim.version.range("3.*"),
         event = { "BufReadPost", "BufNewFile" },
-        main = "ibl",
         opts = function()
             return require("config.plugins.indent-blankline").opts
+        end,
+        -- The module is "ibl", not the repo name.
+        config = function(_, opts)
+            require("ibl").setup(opts)
         end,
     },
 }

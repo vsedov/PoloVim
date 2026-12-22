@@ -1,6 +1,6 @@
 return {
     {
-        "kiyoon/python-import.nvim",
+        src = "kiyoon/python-import.nvim",
         ft = "python",
         keys = {
             {
@@ -24,11 +24,7 @@ return {
         -- also works via basedpyright completions without it.
     },
     {
-        "direnv/direnv.vim",
-        ft = { "python", "julia" },
-    },
-    {
-        "HakonHarnes/img-clip.nvim",
+        src = "HakonHarnes/img-clip.nvim",
         cmd = { "PasteImage", "ImgClipDebug", "ImgClipConfig" },
         keys = { { "<leader>P", "<cmd>PasteImage<cr>", desc = "Paste clipboard image" } },
         opts = function()
@@ -37,8 +33,10 @@ return {
     },
 
     {
-        "luk400/vim-jukit",
+        src = "luk400/vim-jukit",
         -- 0.12 maps *.ipynb to ft=json, so load by filename, not filetype.
+        -- The engine splits "<Event> <pattern>" event strings into the autocmd
+        -- pattern (same shape as lazy.nvim's event table here).
         event = { "BufReadPre *.ipynb" },
         -- Notebook-style cell execution; the old jbyuki/jukit lives here now.
         -- shortcut: smoke-test in kitty once (kitty remote-server quirk reported upstream).

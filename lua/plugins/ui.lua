@@ -1,17 +1,16 @@
--- Heirline statusline/statuscolumn (ported from the old config, winbar dropped:
--- dropbar owns the winbar) and dropbar.nvim for breadcrumbs.
+-- Statusline (lualine), statuscolumn (native) and dropbar.nvim for breadcrumbs.
 return {
     {
-        "rebelot/heirline.nvim",
-        dependencies = { "nvim-tree/nvim-web-devicons" },
-        event = { "BufReadPost", "BufNewFile", "VeryLazy" },
-        config = function(_, opts)
-            require("config.plugins.heirline").setup(opts)
+        src = "nvim-lualine/lualine.nvim",
+        event = { "BufReadPost", "VeryLazy" },
+        config = function()
+            require("config.plugins.lualine").setup()
+            require("config.statuscolumn").setup()
         end,
     },
 
     {
-        "Bekaboo/dropbar.nvim",
+        src = "Bekaboo/dropbar.nvim",
         event = "VeryLazy",
         opts = {
             icons = { enable = true },
@@ -19,15 +18,23 @@ return {
     },
 
     {
-        "nvim-treesitter/nvim-treesitter-context",
+        src = "nvim-treesitter/nvim-treesitter-context",
         event = "BufReadPost",
         -- Sticky function/section header at the top of the window; tracks the main branch.
         opts = { max_lines = 3, mode = "cursor", multiline_threshold = 1 },
+        -- module is "treesitter-context"; the repo name is not the module.
+        config = function(_, opts)
+            require("treesitter-context").setup(opts)
+        end,
     },
 
     {
-        "sphamba/smear-cursor.nvim",
+        src = "sphamba/smear-cursor.nvim",
         event = "VeryLazy",
         opts = { stiffness = 0.6 },
+        -- module is "smear_cursor"; the repo name is not the module.
+        config = function(_, opts)
+            require("smear_cursor").setup(opts)
+        end,
     },
 }

@@ -1,21 +1,23 @@
 -- LSP: lspconfig v2 + mason, formatting, diagnostics UI and code-action helpers.
 return {
     {
-        "neovim/nvim-lspconfig",
-        lazy = false,
+        src = "neovim/nvim-lspconfig",
     },
 
     {
-        "mason-org/mason.nvim",
+        src = "mason-org/mason.nvim",
         opts = {},
     },
 
     {
-        "mason-org/mason-lspconfig.nvim",
+        src = "mason-org/mason-lspconfig.nvim",
         dependencies = {
             "mason-org/mason.nvim",
             "neovim/nvim-lspconfig",
         },
+        -- Server enabling runs after startup instead of on the boot path;
+        -- LspAttach still fires for startup-opened buffers once enabled.
+        defer = true,
         opts = function()
             return require("config.plugins.mason-lspconfig").opts
         end,
@@ -25,7 +27,7 @@ return {
     },
 
     {
-        "stevearc/conform.nvim",
+        src = "stevearc/conform.nvim",
         event = { "BufWritePre" },
         opts = function()
             return require("config.plugins.conform").opts
@@ -33,23 +35,19 @@ return {
     },
 
     {
-        "j-hui/fidget.nvim",
+        src = "j-hui/fidget.nvim",
         event = "LspAttach",
-        opts = {},
+        -- fidget's documented vim.notify integration (doc/fidget.txt,
+        -- notification.override_vim_notify): notifications go through fidget.
+        config = function()
+            require("fidget").setup({
+                notification = { override_vim_notify = true },
+            })
+        end,
     },
 
     {
-        "folke/trouble.nvim",
-        cmd = "Trouble",
-        keys = {
-            { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
-            { "<leader>xq", "<cmd>Trouble qflist toggle<cr>", desc = "Quickfix list (Trouble)" },
-        },
-        opts = {},
-    },
-
-    {
-        "aznhe21/actions-preview.nvim",
+        src = "aznhe21/actions-preview.nvim",
         dependencies = { "nvim-telescope/telescope.nvim" },
         keys = {
             {
@@ -67,17 +65,22 @@ return {
     },
 
     {
-        "smjonas/inc-rename.nvim",
+        src = "smjonas/inc-rename.nvim",
         keys = {
             {
                 "<leader>cr",
+                -- The engine has no `expr` key option; feed the same command line
+                -- an expr mapping would have returned, leaving the cursor to edit it.
                 function()
-                    return ":IncRename " .. vim.fn.expand("<cword>")
+                    vim.api.nvim_feedkeys(vim.keycode(":IncRename " .. vim.fn.expand("<cword>")), "mt", false)
                 end,
-                expr = true,
                 desc = "Incremental rename",
             },
         },
         opts = {},
+        -- module is "inc_rename"; the repo name is not the module.
+        config = function(_, opts)
+            require("inc_rename").setup(opts)
+        end,
     },
 }

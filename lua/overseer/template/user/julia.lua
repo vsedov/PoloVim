@@ -317,11 +317,7 @@ return {
                     vim.api.nvim_win_close(0, true)
                     local task = require("overseer").new_task({
                         name = "Benchmark against " .. value,
-                        cmd = [[julia -E 'using PkgBenchmark; res = judge("]]
-                            .. project
-                            .. '", "'
-                            .. value
-                            .. [[")
+                        cmd = [[julia -E 'using PkgBenchmark; res = judge("]] .. project .. '", "' .. value .. [[")
                                 export_markdown("judgement.md", res)
                                 ']],
                         components = { "default", "unique" },

@@ -104,3 +104,44 @@ end, { desc = "Inside class" })
 -- Async build to quickfix (lua/utils/asyncmake.lua registers the :Make command).
 require("utils.asyncmake")
 map("n", "<leader>m", "<cmd>Make<cr>", { desc = "Async make" })
+
+-- Case conversion (lua/utils/case.lua); ga-prefixed like text-case.nvim
+-- (intentionally shadows native ga). ga<motion> in normal, ga on the visual
+-- selection.
+for _, m in ipairs({
+    { "gau", "upper", "UPPER CASE" },
+    { "gal", "lower", "lower case" },
+    { "gat", "title", "Title Case" },
+    { "gas", "snake", "snake_case" },
+    { "gac", "camel", "camelCase" },
+    { "gap", "pascal", "PascalCase" },
+    { "gak", "kebab", "kebab-case" },
+    { "gan", "constant", "CONSTANT_CASE" },
+    { "gad", "dot", "dot.case" },
+}) do
+    local lhs, target, desc = m[1], m[2], m[3]
+    map("n", lhs, function()
+        return require("utils.case").operatorprep(target)
+    end, { expr = true, desc = desc })
+    -- <esc> first so the '< '> marks are fresh when the callback runs.
+    map("x", lhs, ([[<esc><cmd>lua require("utils.case").convert_selection("%s")<cr>]]):format(target), { desc = desc })
+end
+
+-- Diagnostics → quickfix (replaces trouble.nvim's two keys).
+map("n", "<leader>xx", function()
+    vim.diagnostic.setqflist({ open = true })
+end, { desc = "Buffer diagnostics → quickfix" })
+map("n", "<leader>xq", "<cmd>copen<cr>", { desc = "Open quickfix" })
+
+-- Terminal (lua/utils/terminal.lua): requiring it registers :Term; the maps
+-- replace the old toggleterm ones.
+require("utils.terminal")
+map("n", "<leader>tt", function()
+    require("utils.terminal").toggle()
+end, { desc = "Toggle tab terminal" })
+map("n", "<leader>tg", function()
+    require("utils.terminal").float("lazygit")
+end, { desc = "Lazygit (float)" })
+map("n", "<C-t>", function()
+    require("utils.terminal").toggle()
+end, { desc = "Toggle tab terminal" })

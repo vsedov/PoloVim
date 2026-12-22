@@ -22,8 +22,7 @@ local function scope_node(kind)
     local node = vim.treesitter.get_node()
     while node do
         local t = node:type()
-        local skip = kind == "function"
-            and (t:find("call", 1, true) or t:find("literal", 1, true))
+        local skip = kind == "function" and (t:find("call", 1, true) or t:find("literal", 1, true))
         if not skip then
             for _, p in ipairs(PATTERNS[kind]) do
                 if t:find(p, 1, true) then

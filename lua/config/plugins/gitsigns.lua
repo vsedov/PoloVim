@@ -36,5 +36,8 @@ return {
         update_debounce = 50,
         _threaded_diff = true,
         word_diff = true,
+        -- Signs render via the manual statuscolumn git bar; the %s sign cell
+        -- would duplicate the glyph.
+        signcolumn = false,
     },
 }

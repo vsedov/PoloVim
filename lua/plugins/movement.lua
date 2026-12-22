@@ -1,38 +1,35 @@
 -- Movement, text objects and small editor utilities.
 return {
     {
-        "folke/flash.nvim",
-        event = "VeryLazy",
+        -- The GitHub repo is a tombstone ("nuke it from orbit" removed lua/);
+        -- the maintained source is the Codeberg repo the README points to.
+        -- leap has no first-class setup(): configuration is assignable via
+        -- require("leap").opts, and the zero-config defaults are used here.
+        src = "https://codeberg.org/andyg/leap.nvim",
         keys = {
             {
                 "s",
-                mode = { "n", "x", "o" },
+                -- leap's API is leap.leap(), not .jump() (the amendment's rhs);
+                -- this matches the <Plug>(leap) definition.
                 function()
-                    require("flash").jump()
+                    require("leap").leap({ windows = { vim.fn.win_getid() }, inclusive = true })
                 end,
-                desc = "Flash",
+                mode = { "n", "x", "o" },
+                desc = "Leap",
             },
             {
                 "S",
-                mode = { "n", "x", "o" },
                 function()
-                    require("flash").treesitter()
+                    require("leap.treesitter").select()
                 end,
-                desc = "Flash treesitter",
+                mode = { "n", "x", "o" },
+                desc = "Leap treesitter (select)",
             },
-            -- Load triggers only; f/F/t/T keep their native behaviour.
-            "f",
-            "F",
-            "t",
-            "T",
         },
-        opts = function()
-            return require("config.plugins.flash").opts
-        end,
     },
 
     {
-        "chrisgrieser/nvim-spider",
+        src = "chrisgrieser/nvim-spider",
         event = "VeryLazy",
         opts = function()
             return require("config.plugins.spider").opts
@@ -43,8 +40,8 @@ return {
     },
 
     {
-        "kylechui/nvim-surround",
-        version = "4.*",
+        src = "kylechui/nvim-surround",
+        version = vim.version.range("4.*"),
         event = "VeryLazy",
         -- v4 dropped keymaps from setup(): its defaults already match the old
         -- ys/yss/yS/ySS/ds/cs chords, only the visual surround needs remapping.
@@ -55,7 +52,7 @@ return {
     },
 
     {
-        "windwp/nvim-autopairs",
+        src = "windwp/nvim-autopairs",
         event = "InsertEnter",
         opts = function()
             return require("config.plugins.autopairs").opts
@@ -63,13 +60,18 @@ return {
     },
 
     {
-        "chrisgrieser/nvim-various-textobjs",
+        src = "chrisgrieser/nvim-various-textobjs",
         event = "VeryLazy",
         opts = {
             useDefaultKeymaps = true,
             -- gc stays native (comment operator); gx keeps 0.12-native URL opening.
             disabledKeymaps = { "gc" },
         },
+        -- Module name ("various-textobjs") differs from the repo name, so setup
+        -- is explicit instead of the engine's module inference.
+        config = function(_, opts)
+            require("various-textobjs").setup(opts)
+        end,
         keys = {
             {
                 "aS",
@@ -104,7 +106,7 @@ return {
     },
 
     {
-        "RRethy/vim-illuminate",
+        src = "RRethy/vim-illuminate",
         event = { "BufReadPost", "BufNewFile" },
         config = function(_, opts)
             require("config.plugins.illuminate").setup(opts)
@@ -112,7 +114,7 @@ return {
     },
 
     {
-        "NMAC427/guess-indent.nvim",
+        src = "NMAC427/guess-indent.nvim",
         event = { "BufReadPost", "BufNewFile" },
         opts = {
             auto_cmd = true,
@@ -122,15 +124,19 @@ return {
     },
 
     {
-        "max397574/better-escape.nvim",
+        src = "max397574/better-escape.nvim",
         event = "InsertEnter",
         opts = function()
             return require("config.plugins.better-escape").opts
         end,
+        -- module is "better_escape"; the repo name is not the module.
+        config = function(_, opts)
+            require("better_escape").setup(opts)
+        end,
     },
 
     {
-        "monaqa/dial.nvim",
+        src = "monaqa/dial.nvim",
         event = "VeryLazy",
         config = function(_, opts)
             require("config.plugins.dial").setup(opts)
@@ -138,17 +144,7 @@ return {
     },
 
     {
-        "johmsalas/text-case.nvim",
-        dependencies = { "nvim-telescope/telescope.nvim" },
-        event = "VeryLazy",
-        config = function()
-            require("textcase").setup({})
-            require("telescope").load_extension("textcase")
-        end,
-    },
-
-    {
-        "gbprod/yanky.nvim",
+        src = "gbprod/yanky.nvim",
         dependencies = { "kkharji/sqlite.lua" },
         event = { "BufReadPost", "BufNewFile" },
         opts = function()
@@ -166,8 +162,12 @@ return {
         },
     },
 
+    -- yanky's sqlite persistence backend (module "sqlite"); installed here because
+    -- the engine installs only top-level specs.
+    { src = "kkharji/sqlite.lua" },
+
     {
-        "kevinhwang91/nvim-hlslens",
+        src = "kevinhwang91/nvim-hlslens",
         event = "VeryLazy",
         config = function(_, opts)
             require("config.plugins.hlslens").setup(opts)
@@ -175,7 +175,7 @@ return {
     },
 
     {
-        "MagicDuck/grug-far.nvim",
+        src = "MagicDuck/grug-far.nvim",
         cmd = "GrugFar",
         keys = {
             {
@@ -190,7 +190,7 @@ return {
     },
 
     {
-        "mbbill/undotree",
+        src = "mbbill/undotree",
         cmd = { "UndotreeToggle", "UndotreeShow", "UndotreeHide", "UndotreeFocus" },
         keys = {
             { "<leader>ut", "<cmd>UndotreeToggle<cr>", desc = "Undo tree" },
@@ -198,18 +198,15 @@ return {
     },
 
     {
-        "tpope/vim-repeat",
+        src = "tpope/vim-repeat",
         event = "VeryLazy",
     },
 
     {
-        "lewis6991/fileline.nvim",
-        event = "VeryLazy",
-    },
-
-    {
-        "psliwka/vim-dirtytalk",
-        event = "VeryLazy",
+        src = "psliwka/vim-dirtytalk",
+        -- Immediate: its spell/ dir must be on rtp before any buffer turns
+        -- spell on, else vim prompts to download a missing word list mid-
+        -- command (which breaks neorg's journal ":e file | w").
         init = function()
             vim.opt.spelllang:append("programming")
         end,

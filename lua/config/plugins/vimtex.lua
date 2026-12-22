@@ -1,6 +1,9 @@
 return {
     init = function()
         vim.g.tex_flavor = "latex"
+        -- vimtex HEAD gates on nvim-0.12.4; this box runs 0.12.0-dev.
+        -- Remove once Neovim catches up.
+        vim.g.vimtex_version_check = 0
         vim.g.vimtex_view_method = "zathura"
         vim.g.vimtex_compiler_method = "latexmk"
         vim.g.vimtex_compiler_latexmk = {

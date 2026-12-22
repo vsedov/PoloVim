@@ -106,3 +106,47 @@ autocmd("BufEnter", {
         require("utils.root").cd()
     end,
 })
+
+-- direnv.vim replacement: export .envrc into the session when entering a
+-- directory that has one. Re-runs only when the cwd changes.
+local last_direnv_dir = nil
+autocmd({ "BufEnter", "DirChanged" }, {
+    group = vim.api.nvim_create_augroup("user_direnv", { clear = true }),
+    callback = function()
+        if vim.fn.executable("direnv") == 0 then
+            return
+        end
+        local dir = vim.uv.cwd() or vim.api.nvim_buf_get_name(0)
+        if dir == "" or dir == last_direnv_dir then
+            return
+        end
+        if #vim.fs.find(".envrc", { upward = true, path = dir }) == 0 then
+            return
+        end
+        last_direnv_dir = dir
+        vim.system({ "direnv", "export", "json" }, { text = true }, function(res)
+            vim.schedule(function()
+                if res.code ~= 0 and (not res.stdout or res.stdout == "") then
+                    -- e.g. blocked .envrc; warns at most once per directory.
+                    vim.notify("direnv: export failed in " .. dir, vim.log.levels.WARN)
+                    return
+                end
+                local ok, env = pcall(vim.json.decode, res.stdout)
+                if not ok then
+                    -- Some direnv versions print warnings before the json.
+                    local first = res.stdout:find("{", 1, true)
+                    if first then
+                        ok, env = pcall(vim.json.decode, res.stdout:sub(first))
+                    end
+                end
+                if not ok or type(env) ~= "table" then
+                    return
+                end
+                for key, value in pairs(env) do
+                    -- Empty/null values unset the variable.
+                    vim.fn.setenv(key, type(value) == "string" and value ~= "" and value or nil)
+                end
+            end)
+        end)
+    end,
+})
